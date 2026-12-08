@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: revisia
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/revisia}
+    username: ${DB_USERNAME:postgres}
+    # Replace locally (or set the DB_PASSWORD environment variable). Never commit the real password.
+    password: ${DB_PASSWORD:TON_MOT_DE_PASSE_POSTGRES}
+
+  jpa:
+    hibernate:
+      # The schema already exists: Hibernate never creates, alters or drops any table.
+      ddl-auto: none
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+  graphql:
+    graphiql:
+      enabled: true
+    path: /graphql
+
+  mvc:
+    async:
+      # max duration of an SSE explanation stream (ms)
+      request-timeout: 180000
+
+server:
+  port: ${SERVER_PORT:8080}
+
+grpc:
+  server:
+    port: 9090
+    # internal AI service: listens on localhost only
+    address: 127.0.0.1
+  client:
+    ai:
+      address: static://localhost:9090
+      negotiation-type: PLAINTEXT
+
+revisia:
+  ollama:
+    url: ${OLLAMA_URL:http://localhost:11434}
+    model: ${OLLAMA_MODEL:mistral}
+    # max wait for an Ollama response (seconds); a slow CPU can need several minutes
+    timeout-seconds: ${OLLAMA_TIMEOUT:300}
+    # max course text length sent to the model (characters)
+    max-course-chars: 8000
+  jwt:
+    # HMAC secret (>= 32 characters). The default value is for local development only.
+    secret: ${JWT_SECRET:dev-only-secret-change-me-revisia-0123456789abcdef}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:480}
+  cors:
+    allowed-origins: http://localhost:4200
+
+logging:
+  level:
+    com.revisia: INFO

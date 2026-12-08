@@ -1,0 +1,15 @@
+type Query {
+    dashboard(quizId: ID!): Dashboard
+}
+
+type Dashboard {
+    attempts: Int
+    average: Float
+    worstQuestions: [QuestionStat]
+}
+
+type QuestionStat {
+    questionId: ID
+    questionText: String
+    errorRate: Float
+}
