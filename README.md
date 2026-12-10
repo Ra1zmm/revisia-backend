@@ -46,7 +46,25 @@ PostgreSQL, gRPC, GraphQL, Server-Sent Events, PDFBox, Angular 22, Ollama.
 - Ollama avec le modèle mistral : `ollama pull mistral`
 - Maven n'est pas nécessaire : le wrapper `backend/mvnw.cmd` le télécharge.
 
-## Lancement
+## Lancement rapide sur un autre ordinateur (Windows)
+
+1. Installer les prérequis ci-dessus (JDK 17+, Node.js, PostgreSQL, Ollama + `ollama pull mistral`).
+2. Récupérer le projet : `git clone https://github.com/Ra1zmm/revisia-backend.git` puis `cd revisia-backend`.
+3. Créer la base (dans psql ou pgAdmin) : `CREATE DATABASE revisa;` puis
+   `psql -U postgres -p 5433 -d revisa -f database/schema.sql`
+   (PostgreSQL installé sur le port par défaut 5432 ? Remplacer `5433` par `5432` partout ici.)
+4. Lancer tout le backend en une commande (compile la première fois, puis démarre les 6 services
+   en arrière-plan, sans fenêtre ; journaux dans `logs/`) :
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\start-backend.ps1 -DbPassword "mot_de_passe_postgres"
+   ```
+   Port 5432 : ajouter `-DbUrl "jdbc:postgresql://localhost:5432/revisa"`.
+5. Frontend : `cd frontend`, `npm install`, `npm start`, puis ouvrir http://localhost:4200
+   (comptes de test plus bas).
+6. Arrêter le backend : `powershell -ExecutionPolicy Bypass -File .\stop-backend.ps1`
+
+## Lancement manuel (service par service)
 
 **1. Base de données** (une seule fois, sans risque : le script ne modifie aucune table existante)
 

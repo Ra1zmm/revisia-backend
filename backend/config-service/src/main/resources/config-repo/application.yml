@@ -4,6 +4,8 @@ eureka:
   client:
     service-url:
       defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+    # relit l'annuaire toutes les 5 s (30 s par défaut) : la gateway trouve vite un service qui vient de démarrer
+    registry-fetch-interval-seconds: 5
   instance:
     # tout tourne sur la même machine : on s'enregistre avec l'adresse locale
     prefer-ip-address: true
