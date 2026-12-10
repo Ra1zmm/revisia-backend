@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package revisia.ai;
+
+option java_multiple_files = true;
+option java_package = "com.revisia.ai.grpc";
+option java_outer_classname = "AiProto";
+
+// Service IA interne : l'API REST l'appelle, il délègue à Ollama (modèle mistral).
+service AiService {
+  // Génère des QCM à partir du texte d'un cours.
+  rpc GenerateQuiz (GenerateQuizRequest) returns (GenerateQuizResponse);
+  // Explique une question morceau par morceau (server-streaming).
+  rpc ExplainQuestion (ExplainRequest) returns (stream ExplainResponse);
+}
+
+message GenerateQuizRequest {
+  string course_title = 1;
+  string course_content = 2;
+  int32 question_count = 3;
+  string difficulty = 4;
+}
+
+message GeneratedQuestion {
+  string text = 1;
+  string option_a = 2;
+  string option_b = 3;
+  string option_c = 4;
+  string option_d = 5;
+  string correct_option = 6; // "A", "B", "C" ou "D"
+  string explanation = 7;
+}
+
+message GenerateQuizResponse {
+  repeated GeneratedQuestion questions = 1;
+}
+
+message ExplainRequest {
+  string question_text = 1;
+  string option_a = 2;
+  string option_b = 3;
+  string option_c = 4;
+  string option_d = 5;
+  string correct_option = 6;
+  string student_answer = 7;
+  string reference_explanation = 8;
+}
+
+message ExplainResponse {
+  string chunk = 1;
+  bool done = 2;
+}

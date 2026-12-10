@@ -1,0 +1,21 @@
+# quiz-service : tables courses, quizzes, questions, attempts, attempt_answers, notifications.
+spring:
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  graphql:
+    path: /graphql
+    graphiql:
+      enabled: true
+  mvc:
+    async:
+      # durée max d'un flux SSE d'explication (ms)
+      request-timeout: 180000
+
+grpc:
+  client:
+    ai:
+      # adresse du serveur gRPC de ai-service, trouvée via Eureka (métadonnée gRPC_port)
+      address: ${AI_GRPC_ADDRESS:discovery:///ai-service}
+      negotiation-type: PLAINTEXT

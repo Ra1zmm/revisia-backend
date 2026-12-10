@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: discovery-service
+
+server:
+  port: 8761
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    # le serveur Eureka ne s'enregistre pas auprès de lui-même
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  server:
+    # en local, pas de mode "self-preservation" : un service arrêté disparaît vite du tableau de bord
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 10000

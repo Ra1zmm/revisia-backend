@@ -1,0 +1,43 @@
+# Configuration COMMUNE à tous les microservices (servie par config-service).
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    # tout tourne sur la même machine : on s'enregistre avec l'adresse locale
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+    lease-renewal-interval-in-seconds: 10
+
+# Une seule base PostgreSQL existante "revisa" (port 5433), partagée par auth-service et quiz-service.
+# Chaque service ne gère que ses propres tables (voir README).
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/revisa}
+    username: ${DB_USERNAME:postgres}
+    # Remplacer localement ou définir la variable d'environnement DB_PASSWORD.
+    password: ${DB_PASSWORD:CHANGE_ME}
+  jpa:
+    hibernate:
+      # Le schéma existe déjà : Hibernate ne crée, ne modifie et ne supprime aucune table.
+      ddl-auto: none
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+revisia:
+  jwt:
+    # Secret HMAC partagé : auth-service signe les jetons, quiz-service les vérifie (>= 32 caractères).
+    secret: ${JWT_SECRET:dev-only-secret-change-me-revisia-0123456789abcdef}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:480}
+  ollama:
+    # délai max d'une réponse Ollama (secondes) ; un CPU lent peut demander plusieurs minutes
+    timeout-seconds: ${OLLAMA_TIMEOUT:300}
+
+logging:
+  level:
+    com.revisia: INFO

@@ -1,0 +1,17 @@
+<!-- Gabarit du composant principal : la barre de navigation change selon le rôle connecté -->
+@if (api.isLoggedIn()) {
+  <nav class="nav">
+    <span class="brand">RévisIA</span>
+    @if (api.role() === 'ENSEIGNANT') {
+      <a routerLink="/teacher/upload" routerLinkActive="active">Déposer un cours</a>
+      <a routerLink="/teacher/quizzes" routerLinkActive="active">Mes quiz</a>
+      <a routerLink="/teacher/dashboard" routerLinkActive="active">Tableau de bord</a>
+    } @else {
+      <a routerLink="/student/quizzes" routerLinkActive="active">Quiz disponibles</a>
+    }
+    <span class="spacer"></span>
+    <span class="user">{{ api.fullName() }} ({{ api.role() === 'ENSEIGNANT' ? 'enseignant' : 'étudiant' }})</span>
+    <button (click)="logout()">Déconnexion</button>
+  </nav>
+}
+<router-outlet />

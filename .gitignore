@@ -1,10 +1,22 @@
+# Java / Maven
 target/
 *.class
 *.log
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Angular / Node
+node_modules/
+dist/
+.angular/
+
+# IDE / système
 .idea/
 *.iml
 .vscode/
 .DS_Store
-# configuration locale contenant de vrais secrets
-application-local.yml
+
+# fichiers locaux (secrets, essais)
 .env
+application-local.yml
+.tmp/

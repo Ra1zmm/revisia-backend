@@ -1,0 +1,10 @@
+# Configuration locale minimale : le reste (base, JWT, Eureka, Ollama...) vient de config-service
+# -> backend/config-service/src/main/resources/config-repo/application.yml et auth-service.yml
+spring:
+  application:
+    name: auth-service
+  config:
+    import: configserver:http://localhost:8888
+
+server:
+  port: ${SERVER_PORT:8081}

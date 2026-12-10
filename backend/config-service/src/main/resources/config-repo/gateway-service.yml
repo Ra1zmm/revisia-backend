@@ -1,0 +1,23 @@
+# API Gateway : le frontend Angular n'appelle QUE http://localhost:8080.
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/auth/**
+        - id: quiz-service
+          uri: lb://quiz-service
+          predicates:
+            - Path=/courses/**,/quizzes/**,/attempts/**,/notifications/**,/graphql,/graphiql/**,/explain/**
+      # CORS géré une seule fois, ici (les microservices ne l'ajoutent pas)
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: ${CORS_ORIGINS:http://localhost:4200}
+            allowedMethods: [GET, POST, PUT, DELETE, OPTIONS]
+            allowedHeaders: '*'
+            allowCredentials: true
+            maxAge: 3600

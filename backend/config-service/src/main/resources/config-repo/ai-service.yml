@@ -1,0 +1,13 @@
+# ai-service : aucune base de données ; parle à Ollama en HTTP et expose un serveur gRPC.
+grpc:
+  server:
+    port: 9090
+    # service IA interne : écoute uniquement en local (seul quiz-service l'appelle)
+    address: 127.0.0.1
+
+revisia:
+  ollama:
+    url: ${OLLAMA_URL:http://localhost:11434}
+    model: ${OLLAMA_MODEL:mistral}
+    # taille max du texte de cours envoyé au modèle (caractères)
+    max-course-chars: 8000
